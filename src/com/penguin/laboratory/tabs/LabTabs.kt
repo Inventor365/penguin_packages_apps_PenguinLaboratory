@@ -594,6 +594,17 @@ object LabTabs {
                         ),
                     ),
                     LabSection(
+                        R.string.section_performance,
+                        listOf(
+                            LabRow.Link(
+                                "$S.custom.optimization.AppOptimizationSettings",
+                                R.string.row_app_optimization,
+                                R.string.row_app_optimization_summary,
+                                R.drawable.materialsymbols_ic_rocket_launch_rounded_filled,
+                            ),
+                        ),
+                    ),
+                    LabSection(
                         R.string.section_spoofing,
                         listOf(
                             LabRow.Link(

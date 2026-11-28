@@ -178,6 +178,9 @@
     <string name="row_wake_plug">Wake on plug</string>
     <string name="row_wake_plug_summary">The screen turns on when you plug in or unplug</string>
     <string name="section_battery">Battery</string>
+    <string name="section_performance">Performance</string>
+    <string name="row_app_optimization">App optimization</string>
+    <string name="row_app_optimization_summary">Compile the apps you use so they open and scroll faster</string>
     <string name="row_idle_manager">Idle manager</string>
     <string name="row_idle_manager_summary">Stop background apps to save battery</string>
     <string name="row_sleep_mode">Sleep mode</string>
