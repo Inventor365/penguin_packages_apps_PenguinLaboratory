@@ -126,6 +126,7 @@ object StylesStore {
             Choice(3, R.string.styles_qs_harmony),
             Choice(6, R.string.styles_qs_stock),
             Choice(5, R.string.styles_qs_coloros),
+            Choice(7, R.string.styles_qs_lunaris),
         )
     val volumePanel =
         listOf(

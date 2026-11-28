@@ -32,6 +32,7 @@ fun QsStylePreview(style: Int, modifier: Modifier = Modifier) {
             2 -> sketch.myUi()
             3 -> sketch.harmony()
             5 -> sketch.colorOs()
+            7 -> sketch.lunaris()
             else -> sketch.stock()
         }
     }
@@ -133,6 +134,25 @@ private class Sketch(
         box(12f, 76f, 32f, 11f, 5.5f, accent)
         box(6f, 100f, 88f, 44f, 11f, faint)
         dot(50f, 120f, 5f)
+    }
+
+    /** Lunaris: media beside tall brightness and ringer, two wide tiles, then round toggles. */
+    fun lunaris() {
+        box(6f, 8f, 42f, 46f, 9f)
+        box(10f, 12f, 16f, 4f, 2f, faint)
+        for (x in listOf(15f, 27f, 39f)) dot(x, 44f, 2.5f, light)
+        box(52f, 8f, 19f, 46f, 9.5f)
+        box(52f, 30f, 19f, 24f, 9.5f, accent)
+        box(75f, 8f, 19f, 46f, 9.5f)
+        dot(84.5f, 17.5f, 7.5f, accent)
+        for (y in listOf(33f, 44f)) dot(84.5f, y, 1.5f, light)
+        box(6f, 60f, 42f, 16f, 8f, accent)
+        box(52f, 60f, 42f, 16f, 8f)
+        for ((i, y) in listOf(92f, 115f, 138f).withIndex()) {
+            for ((j, x) in listOf(17f, 39f, 61f, 83f).withIndex()) {
+                dot(x, y, 8.5f, if ((i + j) % 3 == 0) accent else tile)
+            }
+        }
     }
 
     /** ColorOS: Wi-Fi and Bluetooth pills, media and sliders, then a labelled round grid. */
