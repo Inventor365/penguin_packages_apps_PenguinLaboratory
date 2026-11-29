@@ -195,6 +195,8 @@
     <string name="styles_qs_oneui_active">Unavailable while One UI Quick Settings is on in Experiments</string>
     <string name="styles_qs_folder">Connectivity folder</string>
     <string name="styles_qs_folder_summary">Group Wi-Fi, mobile data and Bluetooth into one Quick Settings card</string>
+    <string name="styles_shade_blur">Shade blur</string>
+    <string name="styles_shade_blur_summary">Blur behind Quick Settings and notifications. Off, the panels are solid. Other blurs stay as they are</string>
     <string name="styles_volume_title">Volume panel</string>
     <string name="styles_volume_expandable">Expandable</string>
     <string name="styles_volume_oneui">One UI</string>
@@ -228,6 +230,16 @@
     </plurals>
     <string name="experiments_lock_screen">Lock screen</string>
     <string name="experiments_system">System</string>
+    <string name="experiments_rendering">Rendering</string>
+    <string name="hybrid_rendering_title">Hybrid rendering</string>
+    <string name="hybrid_rendering_summary">Run apps that misbehave on Vulkan with OpenGL</string>
+    <string name="hybrid_rendering_enable">Use hybrid rendering</string>
+    <string name="hybrid_rendering_enable_summary">Apps keep Vulkan unless you pick them below</string>
+    <string name="hybrid_rendering_systemui">Use OpenGL for System UI</string>
+    <string name="hybrid_rendering_systemui_summary">System UI restarts when you change this</string>
+    <string name="hybrid_rendering_launcher">Use OpenGL for the launcher</string>
+    <string name="hybrid_rendering_apps">Apps that use OpenGL</string>
+    <string name="hybrid_rendering_hint">Changing a choice closes that app if it is running; it uses the new renderer the next time it opens. An app that crashes right after starting on Vulkan goes back to OpenGL on its own.</string>
     <string name="experiments_ls_now_bar">Now bar</string>
     <string name="experiments_ls_now_bar_summary">Swipe the lock screen player down to fold it and the notifications into a pill and show the artwork</string>
     <string name="experiments_ls_now_bar_art">Show artwork when folded</string>
@@ -244,6 +256,8 @@
     <string name="experiments_qs_oneui_summary">Use a One UI style Quick Settings with the split shade</string>
     <string name="experiments_back_to_app">Back to app</string>
     <string name="experiments_back_to_app_summary">Show the app you came from in the status bar to go back to it</string>
+    <string name="experiments_voice_isolation">Voice isolation</string>
+    <string name="experiments_voice_isolation_summary">Cut background noise from your mic on calls, like stock\'s vocal prominence. Works on the earpiece and speaker</string>
     <string name="experiments_recents_frequent_apps">Frequently used apps in recents</string>
     <string name="experiments_recents_frequent_apps_summary">Show the four apps you used most this week below recent apps</string>
 
@@ -274,6 +288,8 @@
     <string name="cos_lockscreen_glass_summary">Glass lock icon, shortcuts and player card</string>
     <string name="cos_clock">Fluid Clock</string>
     <string name="cos_clock_summary">The clock carries over from the lockscreen into the home screen when you unlock</string>
+    <string name="cos_data_icon">Mobile data icon</string>
+    <string name="cos_data_icon_summary">Small network type label with the activity arrows over the signal bars</string>
     <string name="cos_footer">Parts follow the whole experience until you set them here.</string>
     <string name="experiments_luminous_all_apps">Smooth animations in every app</string>
     <string name="experiments_luminous_all_apps_summary">Play app view animations on the render thread so they keep moving when an app is busy. System apps always do</string>

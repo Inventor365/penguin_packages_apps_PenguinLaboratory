@@ -75,6 +75,7 @@ import com.penguin.laboratory.ui.SwitchItem
 object StylesStore {
     const val QS_PANEL = "qs_panel_style"
     const val QS_FOLDER = "qs_connectivity_folder"
+    const val SHADE_BLUR = "qs_blur_enabled"
     const val QS_ONE_UI = "qs_oneui_experimental"
     const val VOLUME_PANEL = "volume_panel_style"
     const val POWER_MENU = "power_menu_style"
@@ -119,14 +120,20 @@ object StylesStore {
     /** A style with the value SystemUI reads and its label. */
     class Choice(val value: Int, @StringRes val label: Int)
 
+    /** AOSP's own Quick Settings panel: the default style. */
+    const val QS_DEFAULT = 6
+
+    /** The stored style, with the hidden ones (old Default 0, Lunaris 7) read as Default. */
+    fun qsStyle(context: Context): Int =
+        get(context, QS_PANEL, QS_DEFAULT).let { if (it == 0 || it == 7) QS_DEFAULT else it }
+
     val qsPanel =
         listOf(
+            Choice(QS_DEFAULT, R.string.styles_default),
             Choice(1, R.string.styles_qs_penguin),
             Choice(2, R.string.styles_qs_myui),
             Choice(3, R.string.styles_qs_harmony),
-            Choice(6, R.string.styles_qs_stock),
             Choice(5, R.string.styles_qs_coloros),
-            Choice(7, R.string.styles_qs_lunaris),
         )
     val volumePanel =
         listOf(
@@ -147,7 +154,7 @@ object StylesStore {
     /** How many styles are in use other than AOSP's, for the Laboratory's list. */
     fun customised(context: Context) =
         listOf(
-                get(context, QS_PANEL, 1) != 0,
+                qsStyle(context) != QS_DEFAULT,
                 get(context, VOLUME_PANEL, 0) != 0,
                 get(context, POWER_MENU, 0) != 0,
                 UdfpsPack.ICON.get(context) != 0,
@@ -170,10 +177,14 @@ class StylesActivity : ComponentActivity() {
         var generation by remember { mutableIntStateOf(0) }
         LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { generation++ }
         val oneUi = remember(generation) { StylesStore.get(context, StylesStore.QS_ONE_UI, 0) != 0 }
-        var qs by remember(generation) { mutableStateOf(StylesStore.get(context, StylesStore.QS_PANEL, 1)) }
+        var qs by remember(generation) { mutableStateOf(StylesStore.qsStyle(context)) }
         var folder by
             remember(generation) {
                 mutableStateOf(StylesStore.get(context, StylesStore.QS_FOLDER, 1) != 0)
+            }
+        var shadeBlur by
+            remember(generation) {
+                mutableStateOf(StylesStore.get(context, StylesStore.SHADE_BLUR, 1) != 0)
             }
         var volume by
             remember(generation) { mutableStateOf(StylesStore.get(context, StylesStore.VOLUME_PANEL, 0)) }
@@ -250,10 +261,8 @@ class StylesActivity : ComponentActivity() {
                 item {
                     SegmentedGroup {
                         // The styles differ in layout more than in name, so pictures of each.
-                        val labels =
-                            mapOf(0 to R.string.styles_default) +
-                                StylesStore.qsPanel.associate { it.value to it.label }
-                        SegmentedBlock(index = 0, count = 2) {
+                        val labels = StylesStore.qsPanel.associate { it.value to it.label }
+                        SegmentedBlock(index = 0, count = 3) {
                             Text(
                                 stringResource(R.string.styles_qs_style),
                                 style = MaterialTheme.typography.bodyLarge,
@@ -287,8 +296,20 @@ class StylesActivity : ComponentActivity() {
                                 folder = it
                             },
                             index = 1,
-                            count = 2,
+                            count = 3,
                             icon = R.drawable.materialsymbols_ic_grid_view_rounded_filled,
+                        )
+                        SwitchItem(
+                            title = stringResource(R.string.styles_shade_blur),
+                            supporting = stringResource(R.string.styles_shade_blur_summary),
+                            checked = shadeBlur,
+                            onCheckedChange = {
+                                StylesStore.put(context, StylesStore.SHADE_BLUR, if (it) 1 else 0)
+                                shadeBlur = it
+                            },
+                            index = 2,
+                            count = 3,
+                            icon = R.drawable.materialsymbols_ic_blur_on_rounded_filled,
                         )
                     }
                 }

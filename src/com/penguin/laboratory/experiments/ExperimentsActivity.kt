@@ -128,6 +128,13 @@ object ExperimentsStore {
                 R.drawable.materialsymbols_ic_animation_rounded_filled,
             ),
             Experiment(
+                "penguin_voice_isolation",
+                secure = true,
+                R.string.experiments_voice_isolation,
+                R.string.experiments_voice_isolation_summary,
+                R.drawable.materialsymbols_ic_adaptive_audio_mic_rounded_filled,
+            ),
+            Experiment(
                 "recents_frequent_apps",
                 secure = true,
                 R.string.experiments_recents_frequent_apps,
@@ -213,6 +220,33 @@ class ExperimentsActivity : ComponentActivity() {
                 item { Group(ExperimentsStore.lockScreen, states) }
                 item { SectionHeader(stringResource(R.string.experiments_system)) }
                 item { Group(ExperimentsStore.system, states) }
+                item { SectionHeader(stringResource(R.string.experiments_rendering)) }
+                item {
+                    SegmentedGroup {
+                        androidx.compose.material3.SegmentedListItem(
+                            onClick = {
+                                startActivity(
+                                    android.content.Intent(
+                                        this@ExperimentsActivity,
+                                        HybridRenderingActivity::class.java,
+                                    )
+                                )
+                            },
+                            shapes = androidx.compose.material3.ListItemDefaults.segmentedShapes(0, 1),
+                            leadingContent = {
+                                Icon(
+                                    painterResource(R.drawable.materialsymbols_ic_layers_rounded_filled),
+                                    contentDescription = null,
+                                )
+                            },
+                            supportingContent = {
+                                Text(stringResource(R.string.hybrid_rendering_summary))
+                            },
+                        ) {
+                            Text(stringResource(R.string.hybrid_rendering_title))
+                        }
+                    }
+                }
             }
         }
     }

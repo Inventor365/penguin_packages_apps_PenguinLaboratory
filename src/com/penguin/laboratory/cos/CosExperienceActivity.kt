@@ -106,6 +106,13 @@ object CosExperienceStore {
             R.string.cos_clock_summary,
             R.drawable.materialsymbols_ic_schedule_rounded_filled,
         ),
+        DataIcon(
+            "penguin_cos_data_icon",
+            R.string.cos_data_icon,
+            R.string.cos_data_icon_summary,
+            R.drawable.materialsymbols_ic_signal_cellular_alt_rounded_filled,
+            defaultOn = false,
+        ),
     }
 
     private fun all(context: Context, part: Part) =

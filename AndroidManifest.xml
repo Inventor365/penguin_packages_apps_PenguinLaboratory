@@ -54,6 +54,12 @@
             android:theme="@style/Theme.Laboratory" />
 
         <activity
+            android:name=".experiments.HybridRenderingActivity"
+            android:exported="false"
+            android:label="@string/hybrid_rendering_title"
+            android:theme="@style/Theme.Laboratory" />
+
+        <activity
             android:name=".styles.StylesActivity"
             android:exported="false"
             android:label="@string/styles_title"
