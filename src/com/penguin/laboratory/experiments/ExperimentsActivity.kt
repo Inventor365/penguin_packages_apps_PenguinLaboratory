@@ -128,13 +128,6 @@ object ExperimentsStore {
                 R.drawable.materialsymbols_ic_animation_rounded_filled,
             ),
             Experiment(
-                "penguin_voice_isolation",
-                secure = true,
-                R.string.experiments_voice_isolation,
-                R.string.experiments_voice_isolation_summary,
-                R.drawable.materialsymbols_ic_adaptive_audio_mic_rounded_filled,
-            ),
-            Experiment(
                 "recents_frequent_apps",
                 secure = true,
                 R.string.experiments_recents_frequent_apps,

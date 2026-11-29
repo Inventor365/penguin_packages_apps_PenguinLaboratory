@@ -256,8 +256,6 @@
     <string name="experiments_qs_oneui_summary">Use a One UI style Quick Settings with the split shade</string>
     <string name="experiments_back_to_app">Back to app</string>
     <string name="experiments_back_to_app_summary">Show the app you came from in the status bar to go back to it</string>
-    <string name="experiments_voice_isolation">Voice isolation</string>
-    <string name="experiments_voice_isolation_summary">Cut background noise from your mic on calls, like stock\'s vocal prominence. Works on the earpiece and speaker</string>
     <string name="experiments_recents_frequent_apps">Frequently used apps in recents</string>
     <string name="experiments_recents_frequent_apps_summary">Show the four apps you used most this week below recent apps</string>
 
