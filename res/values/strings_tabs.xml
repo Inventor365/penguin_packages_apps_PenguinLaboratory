@@ -212,4 +212,27 @@
     <string name="row_usb_picker_summary">Ask what to do when a USB cable connects</string>
     <string name="row_obscura">Obscura</string>
     <string name="row_obscura_summary">App visibility, isolation and developer setting controls</string>
+
+    <!-- Lunaris tester requests -->
+    <string name="row_data_disabled_icon">Data disabled icon</string>
+    <string name="row_data_disabled_icon_summary">Show a mark on the signal icon while mobile data is off</string>
+    <string name="row_wifi_standard">Wi‑Fi standard</string>
+    <string name="row_wifi_standard_summary">Show the Wi‑Fi generation (4, 5, 6 or 7) next to the Wi‑Fi icon</string>
+    <string name="row_notif_icons_center">Center notification icons</string>
+    <string name="row_notif_icons_center_summary">Center the compact notification icons on the lock screen and always-on display</string>
+    <string name="row_notif_app_icons">App icons in notifications</string>
+    <string name="row_notif_app_icons_summary">Show the app icon instead of the small notification icon in the status bar and on the lock screen</string>
+    <string name="row_notif_themed_icons">Themed notification icons</string>
+    <string name="row_notif_themed_icons_summary">Tint the app icons in notifications with the system colors</string>
+    <string name="row_carrier_label">Carrier label</string>
+    <string name="row_carrier_label_summary">Show, hide or rename the carrier name on the lock screen</string>
+    <string name="row_media_style">Media player style</string>
+    <string-array name="media_style_labels">
+        <item>Default</item>
+        <item>Album art</item>
+        <item>OneUI</item>
+        <item>COS</item>
+    </string-array>
+    <string name="row_block_wallpaper_dim">Ignore wallpaper dimming</string>
+    <string name="row_block_wallpaper_dim_summary">Apps can\'t dim the wallpaper</string>
 </resources>
