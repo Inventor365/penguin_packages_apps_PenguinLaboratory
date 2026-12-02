@@ -684,6 +684,12 @@ object LabTabs {
                                 R.drawable.materialsymbols_ic_vpn_key_rounded_filled,
                             ),
                             LabRow.Link(
+                                "$S.custom.spoofing.AppHideSettings",
+                                R.string.row_app_hide,
+                                R.string.row_app_hide_summary,
+                                R.drawable.materialsymbols_ic_visibility_off_rounded_filled,
+                            ),
+                            LabRow.Link(
                                 "$S.custom.spoofing.GameSpoofing",
                                 R.string.row_games,
                                 R.string.row_games_summary,

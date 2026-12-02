@@ -194,6 +194,8 @@
     <string name="row_pif_summary">Fingerprint and the automatic fetch</string>
     <string name="row_tricky">TrickyStore</string>
     <string name="row_tricky_summary">Keybox and the apps it covers</string>
+    <string name="row_app_hide">Hide Applist (HMA-OSS)</string>
+    <string name="row_app_hide_summary">Hide apps, settings, installer and isolation per app</string>
     <string name="row_games">Games</string>
     <string name="row_games_summary">Look like another phone to unlock frame rates</string>
     <string name="row_app_spoof">App spoofing</string>
